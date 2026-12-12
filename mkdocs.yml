@@ -1,0 +1,66 @@
+site_name: AI Architecture Playbook
+site_description: Principles, reference architectures, standards and governance for enterprise agentic AI
+site_author: Hassan Shuman
+repo_url: https://github.com/Hass1966/ai-architecture-playbook
+repo_name: ai-architecture-playbook
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Dark mode
+    - scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Light mode
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: index.md
+  - Principles: principles.md
+  - Reference architectures:
+      - Overview: reference-architectures/index.md
+      - "Insurance: underwriting desk": reference-architectures/insurance-underwriting.md
+      - Deployment on AWS and Azure: reference-architectures/deployment.md
+  - Standards:
+      - Overview: standards/index.md
+      - Prompt and context management: standards/prompt-and-context.md
+      - Agent identity and access: standards/agent-identity.md
+      - Observability: standards/observability.md
+      - Evaluation: standards/evaluation.md
+      - Secure AI: standards/secure-ai.md
+  - Governance:
+      - Architecture review process: governance/review-process.md
+      - Review checklist: governance/review-checklist.md
+      - Platform selection scorecard: governance/platform-scorecard.md
+      - Decision record template: governance/adr-template.md
+  - Decision records:
+      - Index: adr/index.md
+      - "0001 Orchestrate agents with LangGraph": adr/0001-langgraph-orchestrator.md
+      - "0002 PostgreSQL with pgvector first": adr/0002-postgres-pgvector.md
+      - "0003 Numbers come from tools": adr/0003-numbers-from-tools.md
+  - Roadmap: roadmap.md
