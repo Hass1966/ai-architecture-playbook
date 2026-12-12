@@ -10,6 +10,7 @@ Principles, standards, governance and reference architectures for enterprise age
 - **Standards:** prompt and context management, agent identity, observability, evaluation and secure AI, each with testable requirements.
 - **Governance:** a risk tiered review process, a review checklist, a platform scorecard and a decision record template.
 - **Reference architectures:** worked designs by industry, starting with an insurance underwriting desk, on AWS and Azure.
+- **Reference implementations:** links to working code with tests, such as [specialty-insurance-ai-reference](https://github.com/Hass1966/specialty-insurance-ai-reference) and [finopsmind-py](https://github.com/Hass1966/finopsmind-py).
 - **Decision records:** why the designs look the way they do.
 
 ## Run the site locally

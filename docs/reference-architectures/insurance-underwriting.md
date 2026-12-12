@@ -1,7 +1,7 @@
 # Reference architecture: AI-assisted underwriting desk
 
 !!! info "Status"
-    Design complete. A reference implementation with synthetic data is planned; see the [roadmap](../roadmap.md).
+    Design complete. Its core patterns are implemented, with tests, in [specialty-insurance-ai-reference](https://github.com/Hass1966/specialty-insurance-ai-reference); see [reference implementations](../reference-implementations.md).
 
 **Problem.** Specialty and commercial underwriters receive broker submissions as emails, slips, spreadsheets and loss runs. Much of their time goes on reading and re-keying rather than judgement.
 

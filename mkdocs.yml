@@ -46,6 +46,7 @@ nav:
       - Overview: reference-architectures/index.md
       - "Insurance: underwriting desk": reference-architectures/insurance-underwriting.md
       - Deployment on AWS and Azure: reference-architectures/deployment.md
+  - Reference implementations: reference-implementations.md
   - Standards:
       - Overview: standards/index.md
       - Prompt and context management: standards/prompt-and-context.md

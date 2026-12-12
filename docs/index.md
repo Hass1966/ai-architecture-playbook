@@ -18,6 +18,7 @@ This playbook is written for three readers:
 | [Standards](standards/index.md) | What every LLM or agent application must do, and how we check it |
 | [Governance](governance/review-process.md) | How a new AI use case moves from idea to production, and who decides |
 | [Reference architectures](reference-architectures/index.md) | Worked designs by industry, with components, data flows, cloud services and libraries |
+| [Reference implementations](reference-implementations.md) | Working code with tests that applies the patterns and standards |
 | [Decision records](adr/index.md) | Why the reference architectures look the way they do, including what we gave up |
 
 ## The idea in one picture
