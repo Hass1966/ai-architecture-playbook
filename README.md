@@ -25,3 +25,7 @@ mkdocs serve
 My own work and views, not those of any employer or client. No client names, code or data. Examples use synthetic data.
 
 Author: Hassan Shuman, [hassanshuman.co.uk](https://hassanshuman.co.uk)
+
+## Licence
+
+[CC BY 4.0](LICENSE). Reuse freely with credit to "AI Architecture Playbook by Hassan Shuman". The views here are my own and are not affiliated with any employer.
