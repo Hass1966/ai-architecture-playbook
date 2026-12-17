@@ -1,0 +1,1754 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Principles, reference architectures, standards and governance for enterprise agentic AI">
+      
+      
+        <meta name="author" content="Hassan Shuman">
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../deployment/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Insurance: underwriting desk - AI Architecture Playbook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#reference-architecture-ai-assisted-underwriting-desk" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI Architecture Playbook" class="md-header__button md-logo" aria-label="AI Architecture Playbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI Architecture Playbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Insurance: underwriting desk
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Hass1966/ai-architecture-playbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ai-architecture-playbook
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AI Architecture Playbook" class="md-nav__button md-logo" aria-label="AI Architecture Playbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AI Architecture Playbook
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Hass1966/ai-architecture-playbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ai-architecture-playbook
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../principles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference architectures
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference architectures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Insurance: underwriting desk
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Insurance: underwriting desk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-flow-one-submission-in-eight-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data flow: one submission in eight steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#components-services-and-libraries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Components, services and libraries
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Components, services and libraries">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#data-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#orchestrator-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orchestrator core
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#out-to-people-and-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Out to people and systems
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delivery-approach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delivery approach
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment on AWS and Azure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference-implementations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference implementations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standards
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Standards
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/prompt-and-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prompt and context management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/agent-identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent identity and access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/observability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/secure-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Secure AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Governance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../governance/review-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture review process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../governance/review-checklist/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Review checklist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../governance/platform-scorecard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform selection scorecard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../governance/adr-template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision record template
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision records
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Decision records
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0001-langgraph-orchestrator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0001 Orchestrate agents with LangGraph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0002-postgres-pgvector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0002 PostgreSQL with pgvector first
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0003-numbers-from-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0003 Numbers come from tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-flow-one-submission-in-eight-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data flow: one submission in eight steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#components-services-and-libraries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Components, services and libraries
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Components, services and libraries">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#data-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#orchestrator-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orchestrator core
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#out-to-people-and-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Out to people and systems
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delivery-approach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delivery approach
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="reference-architecture-ai-assisted-underwriting-desk">Reference architecture: AI-assisted underwriting desk<a class="headerlink" href="#reference-architecture-ai-assisted-underwriting-desk" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Status</p>
+<p>Design complete. Its core patterns are implemented, with tests, in <a href="https://github.com/Hass1966/specialty-insurance-ai-reference">specialty-insurance-ai-reference</a>; see <a href="../../reference-implementations/">reference implementations</a>.</p>
+</div>
+<p><strong>Problem.</strong> Specialty and commercial underwriters receive broker submissions as emails, slips, spreadsheets and loss runs. Much of their time goes on reading and re-keying rather than judgement.</p>
+<p><strong>Outcome.</strong> Underwriters spend their time on judgement. Measured by time to quote, submissions reviewed per underwriter, extraction accuracy and hit ratio.</p>
+<p><strong>What the AI never does.</strong> It never binds, quotes or declines. The underwriter decides, and the policy administration system enforces underwriting authority (<a href="../../principles/">principle 1</a>).</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart LR
+    subgraph IN[Data in]
+        A[Broker submissions&lt;br/&gt;slip, SOV, loss runs]
+        B[Third party data&lt;br/&gt;geo, catastrophe, sanctions]
+        C[Guidelines and binders&lt;br/&gt;indexed for RAG]
+        D[Lakehouse&lt;br/&gt;past policies and claims]
+    end
+    subgraph CORE[Orchestrator core]
+        O[Orchestrator&lt;br/&gt;LangGraph]
+        I[2 Intake agent]
+        S[3 Sanctions gate&lt;br/&gt;deterministic]
+        AP[4 Appetite agent]
+        E[5 Enrichment agent]
+        T[6 Risk score and price tools]
+        SU[7 Summary agent]
+        GW[AI gateway]
+    end
+    subgraph OUT[Out to people and systems]
+        W[8 Underwriter workbench]
+        Q[Broker questions]
+        WA[Write API to policy admin]
+        L[Lakehouse and MI]
+        EV[Evaluation set]
+    end
+    IN --&gt; CORE --&gt; OUT</code></pre>
+<p>Underneath every layer sit the platform services: identity per agent, guardrails, tracing, evaluation and cost per submission.</p>
+<h2 id="data-flow-one-submission-in-eight-steps">Data flow: one submission in eight steps<a class="headerlink" href="#data-flow-one-submission-in-eight-steps" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Arrive.</strong> A broker sends a slip, a schedule of values and loss runs by email or through the portal. Raw files land unchanged in object storage and a "submission received" event is published.</li>
+<li><strong>Extract.</strong> The intake agent classifies each document and extracts one structured submission record aligned to the London market Core Data Record. Every field carries a confidence score and the page it came from.</li>
+<li><strong>Validate.</strong> Deterministic checks run first: schema validation, sanctions screening of the insured (a hard stop with no path around it), and redaction of personal data before text reaches a model.</li>
+<li><strong>Plan.</strong> The orchestrator runs the appetite check and enrichment in parallel. The appetite agent uses retrieval over underwriting guidelines and binder terms, citing the clause.</li>
+<li><strong>Enrich.</strong> The enrichment agent calls tools: geocoding, catastrophe exposure scores, prior loss history and company data.</li>
+<li><strong>Score.</strong> A trained risk model returns a triage score with its main reasons, and the actuarial rating engine returns a price indication. Both are tool calls (<a href="../../principles/">principle 3</a>).</li>
+<li><strong>Brief.</strong> The summary agent writes the underwriter brief with a citation for every fact, the triage score, the appetite result, the gaps and draft questions for the broker.</li>
+<li><strong>Decide.</strong> The underwriter quotes, declines or refers. The decision goes through an idempotent write API to the policy administration system. Events feed the lakehouse; underwriter corrections feed the evaluation set.</li>
+</ol>
+<pre class="mermaid"><code>sequenceDiagram
+    participant B as Broker
+    participant R as Raw store
+    participant O as Orchestrator
+    participant T as Tools
+    participant U as Underwriter
+    participant P as Policy admin
+    B-&gt;&gt;R: Submission documents
+    R-&gt;&gt;O: Submission received event
+    O-&gt;&gt;O: Extract record, sanctions gate
+    par Appetite and enrichment
+        O-&gt;&gt;T: Retrieve guidelines
+    and
+        O-&gt;&gt;T: Geocode, catastrophe, loss history
+    end
+    O-&gt;&gt;T: Risk score and price indication
+    O-&gt;&gt;U: Brief with sources and gaps
+    U-&gt;&gt;P: Decision through write API
+    P--&gt;&gt;U: Authority check result</code></pre>
+<h2 id="components-services-and-libraries">Components, services and libraries<a class="headerlink" href="#components-services-and-libraries" title="Permanent link">&para;</a></h2>
+<h3 id="data-in">Data in<a class="headerlink" href="#data-in" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>AWS</th>
+<th>Azure</th>
+<th>Python libraries</th>
+<th>Store</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Broker email and portal</td>
+<td>SES inbound to S3; CloudFront and API Gateway</td>
+<td>Logic Apps on the shared mailbox; App Service or Static Web Apps</td>
+<td>fastapi, pydantic, msgraph-sdk</td>
+<td>Raw zone: versioned, write once</td>
+</tr>
+<tr>
+<td>Document extraction</td>
+<td>Textract; Bedrock multimodal model for unusual layouts</td>
+<td>Document Intelligence; Foundry multimodal model</td>
+<td>boto3, azure-ai-documentintelligence, pymupdf, docling, openpyxl, polars</td>
+<td>Extracted zone (JSON per document)</td>
+</tr>
+<tr>
+<td>Third party data</td>
+<td>Amazon Location Service; vendor APIs as tools</td>
+<td>Azure Maps; vendor APIs as tools</td>
+<td>httpx, tenacity, geopandas, shapely, h3</td>
+<td>Redis cache with expiry</td>
+</tr>
+<tr>
+<td>Guidelines and binders</td>
+<td>Bedrock Knowledge Bases or own pipeline</td>
+<td>AI Search with integrated vectorisation</td>
+<td>llama-index, tiktoken</td>
+<td>PostgreSQL with pgvector, OpenSearch or AI Search</td>
+</tr>
+<tr>
+<td>Historical policies and claims</td>
+<td>S3 lakehouse, Glue, Athena, or Databricks</td>
+<td>Fabric OneLake or Databricks</td>
+<td>pyspark, polars, duckdb</td>
+<td>Delta or Iceberg tables</td>
+</tr>
+<tr>
+<td>Event bus</td>
+<td>EventBridge; MSK when volume needs Kafka</td>
+<td>Event Grid, Service Bus; Event Hubs for Kafka volume</td>
+<td>boto3, azure-servicebus, aiokafka</td>
+<td>Events kept for replay</td>
+</tr>
+</tbody>
+</table>
+<h3 id="orchestrator-core">Orchestrator core<a class="headerlink" href="#orchestrator-core" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+<th>AWS</th>
+<th>Azure</th>
+<th>Python libraries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Orchestrator</td>
+<td>Plans steps, runs work in parallel, pauses for people, retries</td>
+<td>LangGraph on ECS Fargate, or Bedrock AgentCore Runtime</td>
+<td>LangGraph on Container Apps, or Foundry Agent Service</td>
+<td>langgraph, langgraph-checkpoint-postgres</td>
+</tr>
+<tr>
+<td>Intake agent</td>
+<td>Structured extraction with confidence and source per field</td>
+<td>Model on Bedrock with structured output</td>
+<td>Model on Foundry with structured output</td>
+<td>anthropic or openai SDK, pydantic</td>
+</tr>
+<tr>
+<td>Appetite agent</td>
+<td>Compares the risk with guidelines, citing the clause</td>
+<td>Knowledge Bases retrieval plus a rerank model</td>
+<td>AI Search hybrid search plus semantic ranker</td>
+<td>llama-index</td>
+</tr>
+<tr>
+<td>Enrichment agent</td>
+<td>Calls third party and internal data tools</td>
+<td>Tools behind an MCP server on Lambda or Fargate</td>
+<td>Tools behind an MCP server on Functions or Container Apps</td>
+<td>mcp, httpx</td>
+</tr>
+<tr>
+<td>Summary agent</td>
+<td>Brief with citations, gaps and broker questions</td>
+<td>Bedrock with Guardrails</td>
+<td>Foundry with AI Content Safety</td>
+<td>jinja2 for versioned prompts</td>
+</tr>
+<tr>
+<td>Sanctions gate</td>
+<td>Hard stop on a sanctions match</td>
+<td>Vendor screening API</td>
+<td>Vendor screening API</td>
+<td>httpx</td>
+</tr>
+<tr>
+<td>Risk score tool</td>
+<td>Triage score with reasons</td>
+<td>SageMaker endpoint and model registry</td>
+<td>Azure Machine Learning endpoint and registry</td>
+<td>scikit-learn, lightgbm, shap, mlflow</td>
+</tr>
+<tr>
+<td>Price indication tool</td>
+<td>Calls the actuarial rating engine</td>
+<td>API Gateway</td>
+<td>API Management</td>
+<td>httpx</td>
+</tr>
+<tr>
+<td>AI gateway</td>
+<td>Routing, limits, filters, cost per submission</td>
+<td>LiteLLM on Fargate</td>
+<td>API Management AI gateway policies</td>
+<td>litellm</td>
+</tr>
+</tbody>
+</table>
+<h3 id="out-to-people-and-systems">Out to people and systems<a class="headerlink" href="#out-to-people-and-systems" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+<th>AWS</th>
+<th>Azure</th>
+<th>Store</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Underwriter workbench</td>
+<td>Brief, sources, score and gaps; the decision</td>
+<td>React on CloudFront; FastAPI on Fargate</td>
+<td>React on Static Web Apps; FastAPI on Container Apps</td>
+<td>PostgreSQL</td>
+</tr>
+<tr>
+<td>Write API</td>
+<td>Idempotent decision to policy admin, using an outbox table</td>
+<td>API Gateway and Fargate; EventBridge Pipes</td>
+<td>API Management and Functions; Service Bus</td>
+<td>Outbox in PostgreSQL</td>
+</tr>
+<tr>
+<td>Lakehouse and MI</td>
+<td>Decisions and outcomes as data</td>
+<td>Firehose, S3, Athena, QuickSight</td>
+<td>Event Hubs, Fabric, Power BI</td>
+<td>Delta or Iceberg</td>
+</tr>
+<tr>
+<td>Audit trail</td>
+<td>Who or what acted, with which inputs and versions</td>
+<td>S3 Object Lock, CloudTrail</td>
+<td>Immutable Blob storage, Azure Monitor</td>
+<td>Write once log</td>
+</tr>
+<tr>
+<td>Evaluation set</td>
+<td>Underwriter corrections become labelled examples</td>
+<td>S3 and PostgreSQL</td>
+<td>Blob and PostgreSQL</td>
+<td>Versioned with the code</td>
+</tr>
+</tbody>
+</table>
+<h2 id="controls">Controls<a class="headerlink" href="#controls" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Control</th>
+<th>Standard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent takes an action it should not</td>
+<td>No write tools except the governed write API; approval step in the graph</td>
+<td><a href="../../standards/agent-identity/">Agent identity</a></td>
+</tr>
+<tr>
+<td>Wrong number in a brief</td>
+<td>Numbers only from tool responses; evaluation test</td>
+<td><a href="../../standards/evaluation/">Evaluation</a>, <a href="../../adr/0003-numbers-from-tools/">ADR 0003</a></td>
+</tr>
+<tr>
+<td>Prompt injection in a broker document</td>
+<td>Retrieved and uploaded content treated as data; tools scoped per agent; output checks</td>
+<td><a href="../../standards/secure-ai/">Secure AI</a></td>
+</tr>
+<tr>
+<td>Personal data sent to a model</td>
+<td>Redaction before model calls; private endpoints; no training on submitted data</td>
+<td><a href="../../standards/secure-ai/">Secure AI</a></td>
+</tr>
+<tr>
+<td>Quality drifts after go live</td>
+<td>Online checks, underwriter corrections into the golden set</td>
+<td><a href="../../standards/evaluation/">Evaluation</a></td>
+</tr>
+<tr>
+<td>Cannot explain a decision to a regulator</td>
+<td>Full trace per submission, versions of prompt, model and index stored</td>
+<td><a href="../../standards/observability/">Observability</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="delivery-approach">Delivery approach<a class="headerlink" href="#delivery-approach" title="Permanent link">&para;</a></h2>
+<p>Start with one class of business, for example property. Measure extraction accuracy against a few hundred past submissions before any underwriter sees an output. Then run the brief alongside underwriters in shadow mode, compare, and only then make it part of the workflow.</p>
+<p>Decisions behind this design: <a href="../../adr/0001-langgraph-orchestrator/">ADR 0001</a>, <a href="../../adr/0002-postgres-pgvector/">ADR 0002</a>, <a href="../../adr/0003-numbers-from-tools/">ADR 0003</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Overview
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../deployment/" class="md-footer__link md-footer__link--next" aria-label="Next: Deployment on AWS and Azure">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Deployment on AWS and Azure
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
